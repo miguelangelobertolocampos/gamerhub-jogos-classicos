@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamerHub | Clássicos & Slots</title>
+    <style>
+        :root {
+            --bg-color: #0d0e15;
+            --card-bg: #181a26;
+            --primary: #00ff88;
+            --secondary: #ff0055;
+            --text: #ffffff;
+            --neon-glow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(180deg, #111424 0%, transparent 100%);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f233a;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+            cursor: pointer;
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            background: var(--primary);
+            color: var(--bg-color);
+            box-shadow: var(--neon-glow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Home Grid */
+        .grid-jogos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card-jogo {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #252942;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card-jogo:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .card-jogo.destaque {
+            border-color: var(--secondary);
+        }
+        .card-jogo.destaque:hover {
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.6);
+        }
+
+        .card-jogo h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .card-jogo p {
+            color: #8a8fbc;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .btn-jogar {
+            background: linear-gradient(90deg, var(--primary), #00b3ff);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .card-jogo.destaque .btn-jogar {
+            background: linear-gradient(90deg, var(--secondary), #ff5500);
+            color: #fff;
+        }
+
+        /* Telas Gerais dos Jogos */
+        .tela-jogo {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #252942;
+            text-align: center;
+        }
+
+        .voltar-btn {
+            background: #252942;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        /* Ajustes Cobrinha Caninana */
+        .caninana-wrapper {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 20px auto;
+        }
+
+        canvas {
+            background: #000;
+            border: 2px solid var(--primary);
+            display: block;
+        }
+
+        .start-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 14, 21, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 2px;
+        }
+
+        .start-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: var(--neon-glow);
+            transition: 0.2s;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .controles-mobile {
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            grid-gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .btn-dir {
+            width: 60px;
+            height: 60px;
+            background: #252942;
+            border: 1px solid var(--primary);
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Jogo da Velha */
+        .velha-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-gap: 5px;
+            margin: 20px auto;
+            width: 310px;
+        }
+        .velha-celula {
+            width: 100px;
+            height: 100px;
+            background: #0d0e15;
+            border: 2px solid #252942;
+            font-size: 40px;
+            font-weight: bold;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Jogo do Tigrinho */
+        .tigrinho-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #2a0845, #6441a5);
+            padding: 25px;
+            border-radius: 20px;
+            border: 3px solid #ffcc00;
+            box-shadow: 0 0 25px rgba(255, 204, 0, 0.4);
+        }
+        .slots {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #ffcc00;
+        }
+        .slot {
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border-radius: 8px;
+            font-size: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-spin {
+            background: linear-gradient(180deg, #ffcc00, #ff6600);
+            color: #000;
+            font-size: 20px;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #cc5200;
+        }
+        .btn-spin:active {
+            transform: translateY(5px);
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="irParaHome()">🕹️ GAMERHUB</div>
+        <nav><button onclick="irParaHome()">Início</button></nav>
+    </header>
+
+    <div class="container">
+        
+        <!-- PÁGINA INICIAL -->
+        <div id="tela-home">
+            <h2 style="margin-bottom: 30px; text-shadow: var(--neon-glow)">Escolha o seu Desafio</h2>
+            <div class="grid-jogos">
+                <div class="card-jogo destaque" onclick="abrirJogo('jogo-tigrinho')">
+                    <h3>🐯 Fortune Tiger</h3>
+                    <p>O famoso jogo do tigrinho em versão simulador arcade gamer!</p>
+                    <button class="btn-jogar">GIRAR AGORA</button>
+                </div>
+                <div class="card-jogo" onclick="abrirJogo('jogo-cobrinha')">
+                    <h3>🐍 Cobrinha Caninana</h3>
+                    <p>Desvie do próprio corpo e coma o máximo que puder.</p>
+                    <button class="btn-jogar">Jogar</button>
+                </div>
+                <div class="card-jogo" onclick="abrirJogo('jogo-velha')">
+                    <h3>❌ Jogo da Velha</h3>
+                    <p>Desafie um amigo no clássico modo de turnos rápido.</p>
+                    <button class="btn-jogar">Jogar</button>
+                </div>
+                <div class="card-jogo" onclick="abrirJogo('jogo-dama')">
+                    <h3>🏁 Jogo de Dama</h3>
+                    <p>Estratégia e captura de peças no tabuleiro.</p>
+                    <button class="btn-jogar">Abrir Tabuleiro</button>
+                </div>
+                <div class="card-jogo" onclick="abrirJogo('jogo-paciencia')">
+                    <h3>🃏 Paciência</h3>
+                    <p>O clássico jogo de cartas solitário definitivo.</p>
+                    <button class="btn-jogar">Jogar Cartas</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA: COBRINHA CANINANA (CORRIGIDA) -->
+        <div id="jogo-cobrinha" class="tela-jogo">
+            <button class="voltar-btn" onclick="irParaHome()">← Voltar</button>
+            <h2>🐍 Cobrinha Caninana</h2>
+            <p style="margin-bottom: 10px;">Pontos: <span id="placar-cobrinha" style="color:var(--primary); font-weight:bold;">0</span></p>
+            
+            <div class="caninana-wrapper">
+                <canvas id="cobrinhaCanvas" width="400" height="400"></canvas>
+                <div id="overlay-caninana" class="start-overlay">
+                    <button class="start-btn" onclick="clicouIniciarCobrinha()">START GAME</button>
+                </div>
+            </div>
+
+            <div class="controles-mobile">
+                <td></td><button class="btn-dir" onclick="mudarDirecao('CIMA')">▲</button><td></td>
+                <button class="btn-dir" onclick="mudarDirecao('ESQUERDA')">◀</button>
+                <button class="btn-dir" onclick="mudarDirecao('BAIXO')">▼</button>
+                <button class="btn-dir" onclick="mudarDirecao('DIREITA')">▶</button>
+            </div>
+        </div>
+
+        <!-- TELA: JOGO DA VELHA -->
+        <div id="jogo-velha" class="tela-jogo">
+            <button class="voltar-btn" onclick="irParaHome()">← Voltar</button>
+            <h2>❌ Jogo da Velha ⭕</h2>
+            <div class="velha-grid" id="velhaGrid"></div>
+            <h3 id="velhaStatus">Turno do X</h3>
+            <button class="voltar-btn" style="margin-top:15px; background:var(--primary); color:#000;" onclick="reiniciarVelha()">Resetar</button>
+        </div>
+
+        <!-- TELA: JOGO DO TIGRINHO -->
+        <div id="jogo-tigrinho" class="tela-jogo">
+            <button class="voltar-btn" onclick="irParaHome()">← Voltar</button>
+            <div class="tigrinho-container">
+                <div style="font-size:24px; color:#ffcc00; margin-bottom:15px;">🐯 FORTUNE TIGER</div>
+                <div style="font-size:18px; margin-bottom:15px;">Saldo: <span id="saldo-valor" style="color: #ffcc00; font-weight: bold;">R$ 100.00</span></div>
+                <div class="slots">
+                    <div class="slot" id="s1">🐯</div>
+                    <div class="slot" id="s2">🐯</div>
+                    <div class="slot" id="s3">🐯</div>
+                </div>
+                <button class="btn-spin" onclick="girarTigrinho()">GIRAR (R$ 10)</button>
+                <p id="tigrinho-msg" style="margin-top: 15px; font-weight: bold;"></p>
+            </div>
+        </div>
+
+        <!-- TELA: MOCKUPS -->
+        <div id="jogo-dama" class="tela-jogo"><button class="voltar-btn" onclick="irParaHome()">← Voltar</button><h2>🏁 Jogo de Dama</h2><p>Área reservada para o Tabuleiro.</p></div>
+        <div id="jogo-paciencia" class="tela-jogo"><button class="voltar-btn" onclick="irParaHome()">← Voltar</button><h2>🃏 Paciência Classic</h2><p>Área reservada para o Baralho.</p></div>
+
+    </div>
+
+    <script>
+        function irParaHome() {
+            document.querySelectorAll('.tela-jogo').forEach(tela => tela.style.display = 'none');
+            document.getElementById('tela-home').style.display = 'block';
+            pararCobrinha();
+        }
+
+        function abrirJogo(idJogo) {
+            document.getElementById('tela-home').style.display = 'none';
+            document.getElementById(idJogo).style.display = 'block';
+            
+            if(idJogo === 'jogo-cobrinha') {
+                document.getElementById('overlay-caninana').style.display = 'flex';
+                resetarCanvasLimpo();
+            }
+            if(idJogo === 'jogo-velha') reiniciarVelha();
+        }
+
+        // --- REESTRUTURAÇÃO COMPLETA: COBRINHA CANINANA ---
+        const canvas = document.getElementById('cobrinhaCanvas');
+        const ctx = canvas.getContext('2d');
+        const tamanhoBloco = 20;
+        
+        let cobrinha = [];
+        let direcao = 'DIREITA';
+        let proximaDirecao = 'DIREITA';
+        let comida = {x: 0, y: 0};
+        let loopCobrinha = null;
+        let pontos = 0;
+
+        function resetarCanvasLimpo() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('placar-cobrinha').innerText = '0';
+        }
+
+        function clicouIniciarCobrinha() {
+            document.getElementById('overlay-caninana').style.display = 'none';
+            iniciarJogoCobrinha();
+        }
+
+        function iniciarJogoCobrinha() {
+            cobrinha = [
+                {x: 6 * tamanhoBloco, y: 10 * tamanhoBloco},
+                {x: 5 * tamanhoBloco, y: 10 * tamanhoBloco},
+                {x: 4 * tamanhoBloco, y: 10 * tamanhoBloco}
+            ];
+            direcao = 'DIREITA';
+            proximaDirecao = 'DIREITA';
+            pontos = 0;
+            document.getElementById('placar-cobrinha').innerText = pontos;
+            gerarComida();
+            clearInterval(loopCobrinha);
+            loopCobrinha = setInterval(renderizarCicloCobrinha, 120);
+        }
+
+        function pararCobrinha() {
+            clearInterval(loopCobrinha);
+        }
+
+        function gerarComida() {
+            comida.x = Math.floor(Math.random() * (canvas.width / tamanhoBloco)) * tamanhoBloco;
+            comida.y = Math.floor(Math.random() * (canvas.height / tamanhoBloco)) * tamanhoBloco;
+            
+            // Impede comida de nascer em cima do corpo da cobra
+            for (let parte of cobrinha) {
+                if (parte.x === comida.x && parte.y === comida.y) {
+                    gerarComida();
+                    break;
+                }
+            }
+        }
+
+        function mudarDirecao(novaDir) {
+            if (novaDir === 'CIMA' && direcao !== 'BAIXO') proximaDirecao = 'CIMA';
+            if (novaDir === 'BAIXO' && direcao !== 'CIMA') proximaDirecao = 'BAIXO';
+            if (novaDir === 'ESQUERDA' && direcao !== 'DIREITA') proximaDirecao = 'ESQUERDA';
+            if (novaDir === 'DIREITA' && direcao !== 'ESQUERDA') proximaDirecao = 'DIREITA';
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') mudarDirecao('CIMA');
+            if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') mudarDirecao('BAIXO');
+            if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') mudarDirecao('ESQUERDA');
+            if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') mudarDirecao('DIREITA');
+        });
+
+        function renderizarCicloCobrinha() {
+            direcao = proximaDirecao;
+            let cabecaX = cobrinha[0].x;
+            let cabecaY = cobrinha[0].y;
+
+            if (direcao === 'CIMA') cabecaY -= tamanhoBloco;
+            if (direcao === 'BAIXO') cabecaY += tamanhoBloco;
+            if (direcao === 'ESQUERDA') cabecaX -= tamanhoBloco;
+            if (direcao === 'DIREITA') cabecaX += tamanhoBloco;
+
+            // Verificação de limites das bordas ou auto-colisão
+            if (cabecaX < 0 || cabecaX >= canvas.width || cabecaY < 0 || cabecaY >= canvas.height) {
+                fimDeJogoCaninana();
+                return;
+            }
+
+            for (let i = 0; i < cobrinha.length; i++) {
+                if (cobrinha[i].x === cabecaX && cobrinha[i].y === cabecaY) {
+                    fimDeJogoCaninana();
+                    return;
+                }
+            }
+
+            let novaCabeca = {x: cabecaX, y: cabecaY};
+            cobrinha.unshift(novaCabeca);
+
+            if (cabecaX === comida.x && cabecaY === comida.y) {
+                pontos += 10;
+                document.getElementById('placar-cobrinha').innerText = pontos;
+                gerarComida();
+            } else {
+                cobrinha.pop();
+            }
+
+            // Limpa o fundo do Canvas
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Desenha a Fruta (Alvo)
+            ctx.fillStyle = 'var(--secondary)';
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = 'var(--secondary)';
+            ctx.fillRect(comida.x + 2, comida.y + 2, tamanhoBloco - 4, tamanhoBloco - 4);
+
+            // Desenha a Cobrinha Caninana
+            ctx.shadowColor = 'var(--primary)';
+            cobrinha.forEach((parte, index) => {
+                ctx.fillStyle = index === 0 ? '#00ffcc' : 'var(--primary)'; // Cabeça com tom levemente diferente
+                ctx.fillRect(parte.x + 1, parte.y + 1, tamanhoBloco - 2, tamanhoBloco - 2);
+            });
+            ctx.shadowBlur = 0; // Reseta efeitos de sombra
+        }
+
+        function fimDeJogoCaninana() {
+            pararCobrinha();
+            document.getElementById('overlay-caninana').style.display = 'flex';
+        }
+
+        // --- LÓGICA: JOGO DA VELHA ---
+        let turno = 'X';
+        let tabuleiroVelha = ['', '', '', '', '', '', '', '', ''];
+        
+        function reiniciarVelha() {
+            tabuleiroVelha = ['', '', '', '', '', '', '', '', ''];
+            turno = 'X';
+            document.getElementById('velhaStatus').innerText = "Turno do X";
+            const grid = document.getElementById('velhaGrid');
+            grid.innerHTML = '';
+            for(let i=0; i<9; i++) {
+                let celula = document.createElement('div');
+                celula.classList.add('velha-celula');
+                celula.dataset.index = i;
+                celula.addEventListener('click', cliqueVelha);
+                grid.appendChild(celula);
+            }
+        }
+
+        function cliqueVelha(e) {
+            const idx = e.target.dataset.index;
+            if(tabuleiroVelha[idx] !== '') return;
+            
+            tabuleiroVelha[idx] = turno;
+            e.target.innerText = turno;
+            e.target.style.color = turno === 'X' ? 'var(--primary)' : 'var(--secondary)';
+            
+            if(checarVitoriaVelha()) {
+                document.getElementById('velhaStatus').innerText = `🎉 Jogador ${turno} Venceu!`;
+                document.querySelectorAll('.velha-celula').forEach(c => c.style.pointerEvents = 'none');
+                return;
+            }
+            if(!tabuleiroVelha.includes('')) {
+                document.getElementById('velhaStatus').innerText = "Empate! 🤝";
+                return;
+            }
+            turno = turno === 'X' ? 'O' : 'X';
+            document.getElementById('velhaStatus').innerText = `Turno do ${turno}`;
+        }
+
+        function checarVitoriaVelha() {
+            const vitorias = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            return vitorias.some(comb => comb.every(i => tabuleiroVelha[i] === turno));
+        }
+
+        // --- LÓGICA: TIGRINHO ---
+        let saldo = 100;
+        const iconesTigrinho = ['🐯', '🍊', '💰', '💎', '🔥'];
+
+        function girarTigrinho() {
+            if(saldo < 10) {
+                document.getElementById('tigrinho-msg').innerText = "Saldo Insuficiente!";
+                return;
+            }
+            saldo -= 10;
+            document.getElementById('saldo-valor').innerText = `R$ ${saldo.toFixed(2)}`;
+            document.getElementById('tigrinho-msg').innerText = "Girando...";
+
+            let voltas = 0;
+            let intervalo = setInterval(() => {
+                document.getElementById('s1').innerText = iconesTigrinho[Math.floor(Math.random() * iconesTigrinho.length)];
+                document.getElementById('s2').innerText = iconesTigrinho[Math.floor(Math.random() * iconesTigrinho.length)];
+                document.getElementById('s3').innerText = iconesTigrinho[Math.floor(Math.random() * iconesTigrinho.length)];
+                voltas++;
+                if(voltas > 10) {
+                    clearInterval(intervalo);
+                    processarResultadoTigrinho();
+                }
+            }, 100);
+        }
+
+        function processarResultadoTigrinho() {
+            const res1 = document.getElementById('s1').innerText;
+            const res2 = document.getElementById('s2').innerText;
+            const res3 = document.getElementById('s3').innerText;
+            const msg = document.getElementById('tigrinho-msg');
+
+            if(res1 === res2 && res2 === res3) {
+                let premio = res1 === '🐯' ? 100 : 50;
+                saldo += premio;
+                msg.style.color = "#00ff88";
+                msg.innerText = `🏆 COMBINAÇÃO PERFEITA! +R$ ${premio}.00!`;
+            } else if(res1 === res2 || res2 === res3 || res1 === res3) {
+                saldo += 15;
+                msg.style.color = "#ffcc00";
+                msg.innerText = "💰 Parcial! +R$ 15.00!";
+            } else {
+                msg.style.color = "#ff0055";
+                msg.innerText = "❌ Não foi dessa vez!";
+            }
+            document.getElementById('saldo-valor').innerText = `R$ ${saldo.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
+
