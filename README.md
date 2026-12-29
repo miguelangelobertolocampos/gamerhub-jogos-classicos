@@ -1,21 +1,21 @@
 # GamerHub — Jogos Clássicos
 
-> 🇧🇷 Português · 🇺🇸 [English below](#gamerhub--classic-games)
+[Português](#gamerhub--jogos-clássicos) · [English](#gamerhub--classic-games)
 
-Página web de jogos clássicos desenvolvida em **HTML, CSS e JavaScript** como estudo de front-end: tema escuro com destaques neon, layout responsivo e jogos jogáveis no navegador — Cobrinha, Jogo da Velha e Combinou (combinação de símbolos), além de áreas reservadas para Dama e Paciência.
+Página web de jogos clássicos desenvolvida em HTML, CSS e JavaScript como estudo de desenvolvimento front-end. Apresenta tema escuro, layout responsivo e jogos executáveis no navegador: Cobrinha, Jogo da Velha e Combinou, além de áreas reservadas para Dama e Paciência.
 
-## ▶️ Como visualizar
+## Visualização
 
-Abra o arquivo `index.html` em qualquer navegador.
+Abra o arquivo `index.html` em um navegador web.
 
 ---
 
 # GamerHub — Classic Games
 
-> 🇺🇸 English · 🇧🇷 [Português acima](#gamerhub--jogos-clássicos)
+[Português](#gamerhub--jogos-clássicos) · [English](#gamerhub--classic-games)
 
-Classic games web page built with **HTML, CSS and JavaScript** as a front-end study: dark theme with neon accents, responsive layout and browser-playable games — Snake, Tic-Tac-Toe and Combinou (symbol matching), plus reserved areas for Checkers and Solitaire.
+Classic games web page developed in HTML, CSS and JavaScript as a front-end development study. It features a dark theme, a responsive layout and games that run in the browser: Snake, Tic-Tac-Toe and Combinou, in addition to reserved areas for Checkers and Solitaire.
 
-## ▶️ How to view
+## Viewing
 
-Open `index.html` in any browser.
+Open the `index.html` file in a web browser.
