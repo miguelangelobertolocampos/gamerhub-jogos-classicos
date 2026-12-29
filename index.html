@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GamerHub | Clássicos & Slots</title>
+    <title>GamerHub | Jogos Clássicos</title>
     <style>
         :root {
             --bg-color: #0d0e15;
@@ -230,8 +230,8 @@
             justify-content: center;
         }
 
-        /* Jogo do Tigrinho */
-        .tigrinho-container {
+        /* Jogo Combinou */
+        .combinou-container {
             max-width: 400px;
             margin: 0 auto;
             background: linear-gradient(145deg, #2a0845, #6441a5);
@@ -240,7 +240,7 @@
             border: 3px solid #ffcc00;
             box-shadow: 0 0 25px rgba(255, 204, 0, 0.4);
         }
-        .slots {
+        .simbolos {
             display: flex;
             justify-content: space-between;
             background: rgba(0,0,0,0.6);
@@ -249,7 +249,7 @@
             margin-bottom: 20px;
             border: 2px solid #ffcc00;
         }
-        .slot {
+        .simbolo {
             width: 80px;
             height: 80px;
             background: #fff;
@@ -290,10 +290,10 @@
         <div id="tela-home">
             <h2 style="margin-bottom: 30px; text-shadow: var(--neon-glow)">Escolha o seu Desafio</h2>
             <div class="grid-jogos">
-                <div class="card-jogo destaque" onclick="abrirJogo('jogo-tigrinho')">
-                    <h3>🐯 Fortune Tiger</h3>
-                    <p>O famoso jogo do tigrinho em versão simulador arcade gamer!</p>
-                    <button class="btn-jogar">GIRAR AGORA</button>
+                <div class="card-jogo destaque" onclick="abrirJogo('jogo-combinou')">
+                    <h3>🎲 Combinou?</h3>
+                    <p>Gire os símbolos e tente fazer a combinação perfeita!</p>
+                    <button class="btn-jogar">JOGAR AGORA</button>
                 </div>
                 <div class="card-jogo" onclick="abrirJogo('jogo-cobrinha')">
                     <h3>🐍 Cobrinha Caninana</h3>
@@ -348,19 +348,19 @@
             <button class="voltar-btn" style="margin-top:15px; background:var(--primary); color:#000;" onclick="reiniciarVelha()">Resetar</button>
         </div>
 
-        <!-- TELA: JOGO DO TIGRINHO -->
-        <div id="jogo-tigrinho" class="tela-jogo">
+        <!-- TELA: JOGO COMBINOU -->
+        <div id="jogo-combinou" class="tela-jogo">
             <button class="voltar-btn" onclick="irParaHome()">← Voltar</button>
-            <div class="tigrinho-container">
-                <div style="font-size:24px; color:#ffcc00; margin-bottom:15px;">🐯 FORTUNE TIGER</div>
-                <div style="font-size:18px; margin-bottom:15px;">Saldo: <span id="saldo-valor" style="color: #ffcc00; font-weight: bold;">R$ 100.00</span></div>
-                <div class="slots">
-                    <div class="slot" id="s1">🐯</div>
-                    <div class="slot" id="s2">🐯</div>
-                    <div class="slot" id="s3">🐯</div>
+            <div class="combinou-container">
+                <div style="font-size:24px; color:#ffcc00; margin-bottom:15px;">🎲 COMBINOU?</div>
+                <div style="font-size:18px; margin-bottom:15px;">Pontos: <span id="pontos-valor" style="color: #ffcc00; font-weight: bold;">0</span></div>
+                <div class="simbolos">
+                    <div class="simbolo" id="s1">🎲</div>
+                    <div class="simbolo" id="s2">🎲</div>
+                    <div class="simbolo" id="s3">🎲</div>
                 </div>
-                <button class="btn-spin" onclick="girarTigrinho()">GIRAR (R$ 10)</button>
-                <p id="tigrinho-msg" style="margin-top: 15px; font-weight: bold;"></p>
+                <button class="btn-spin" onclick="girarCombinou()">GIRAR</button>
+                <p id="combinou-msg" style="margin-top: 15px; font-weight: bold;"></p>
             </div>
         </div>
 
@@ -560,52 +560,45 @@
             return vitorias.some(comb => comb.every(i => tabuleiroVelha[i] === turno));
         }
 
-        // --- LÓGICA: TIGRINHO ---
-        let saldo = 100;
-        const iconesTigrinho = ['🐯', '🍊', '💰', '💎', '🔥'];
+        // --- LÓGICA: COMBINOU ---
+        let pontosCombinou = 0;
+        const iconesCombinou = ['🍎', '🍊', '🍇', '🍓', '🍍'];
 
-        function girarTigrinho() {
-            if(saldo < 10) {
-                document.getElementById('tigrinho-msg').innerText = "Saldo Insuficiente!";
-                return;
-            }
-            saldo -= 10;
-            document.getElementById('saldo-valor').innerText = `R$ ${saldo.toFixed(2)}`;
-            document.getElementById('tigrinho-msg').innerText = "Girando...";
+        function girarCombinou() {
+            document.getElementById('combinou-msg').innerText = "Girando...";
 
             let voltas = 0;
             let intervalo = setInterval(() => {
-                document.getElementById('s1').innerText = iconesTigrinho[Math.floor(Math.random() * iconesTigrinho.length)];
-                document.getElementById('s2').innerText = iconesTigrinho[Math.floor(Math.random() * iconesTigrinho.length)];
-                document.getElementById('s3').innerText = iconesTigrinho[Math.floor(Math.random() * iconesTigrinho.length)];
+                document.getElementById('s1').innerText = iconesCombinou[Math.floor(Math.random() * iconesCombinou.length)];
+                document.getElementById('s2').innerText = iconesCombinou[Math.floor(Math.random() * iconesCombinou.length)];
+                document.getElementById('s3').innerText = iconesCombinou[Math.floor(Math.random() * iconesCombinou.length)];
                 voltas++;
                 if(voltas > 10) {
                     clearInterval(intervalo);
-                    processarResultadoTigrinho();
+                    processarResultadoCombinou();
                 }
             }, 100);
         }
 
-        function processarResultadoTigrinho() {
+        function processarResultadoCombinou() {
             const res1 = document.getElementById('s1').innerText;
             const res2 = document.getElementById('s2').innerText;
             const res3 = document.getElementById('s3').innerText;
-            const msg = document.getElementById('tigrinho-msg');
+            const msg = document.getElementById('combinou-msg');
 
             if(res1 === res2 && res2 === res3) {
-                let premio = res1 === '🐯' ? 100 : 50;
-                saldo += premio;
+                pontosCombinou += 100;
                 msg.style.color = "#00ff88";
-                msg.innerText = `🏆 COMBINAÇÃO PERFEITA! +R$ ${premio}.00!`;
+                msg.innerText = "🏆 COMBINAÇÃO PERFEITA! +100 pontos!";
             } else if(res1 === res2 || res2 === res3 || res1 === res3) {
-                saldo += 15;
+                pontosCombinou += 15;
                 msg.style.color = "#ffcc00";
-                msg.innerText = "💰 Parcial! +R$ 15.00!";
+                msg.innerText = "✨ Dois iguais! +15 pontos!";
             } else {
                 msg.style.color = "#ff0055";
                 msg.innerText = "❌ Não foi dessa vez!";
             }
-            document.getElementById('saldo-valor').innerText = `R$ ${saldo.toFixed(2)}`;
+            document.getElementById('pontos-valor').innerText = pontosCombinou;
         }
     </script>
 </body>
